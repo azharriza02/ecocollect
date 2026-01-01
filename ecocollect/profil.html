@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoCollect - Profil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <nav class="sticky top-0 z-50 bg-white border-b h-16 flex items-center justify-around">
+        <a href="index.html">Beranda</a>
+        <a href="menu.html">Menu</a>
+        <a href="profil.html" class="text-green-600 font-bold">Profil</a>
+    </nav>
+
+    <main class="max-w-md mx-auto px-4 py-12 text-center">
+        <img id="avatarUser" src="" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-white shadow-lg">
+        <h1 id="namaUser" class="text-2xl font-bold mb-2">Nama</h1>
+        <p class="text-gray-500 mb-8">Pahlawan Lingkungan EcoCollect</p>
+
+        <button onclick="prosesLogout()" class="w-full py-4 text-red-500 font-bold bg-red-50 rounded-2xl hover:bg-red-100 transition">Log Out</button>
+    </main>
+
+    <script>
+        if (localStorage.getItem('isLoggedIn') !== 'true') window.location.href = 'login.html';
+
+        const nama = localStorage.getItem('username');
+        document.getElementById('namaUser').innerText = nama;
+        // Menggunakan API UI-Avatars untuk membuat foto profil otomatis berdasarkan nama
+        document.getElementById('avatarUser').src = `https://ui-avatars.com/api/?name=${nama}&background=059669&color=fff&size=128`;
+
+        function prosesLogout() {
+            if (confirm("Keluar dari aplikasi?")) {
+                localStorage.clear(); // Hapus semua data (Nama, Saldo, Riwayat)
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>

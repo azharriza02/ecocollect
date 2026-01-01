@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoCollect - Beranda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b h-16 flex items-center justify-around">
+        <a href="index.html" class="text-green-600 font-bold">Beranda</a>
+        <a href="menu.html">Menu</a>
+        <a href="profil.html">Profil</a>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        <h1 class="text-2xl font-bold mb-6">Halo, <span id="sapaanNama" class="text-green-600">User</span>! 👋</h1>
+
+        <div class="bg-gradient-to-br from-green-600 to-green-800 rounded-3xl p-8 text-white shadow-xl mb-8">
+            <p class="text-xs uppercase tracking-widest text-green-200 mb-1">Saldo Anda</p>
+            <h2 id="saldoDisplay" class="text-4xl font-black">Rp0</h2>
+        </div>
+        
+        <section class="bg-white rounded-3xl p-8 border shadow-sm">
+             <h2 class="text-xl font-bold mb-4">Mulai Jemput Sampah</h2>
+             <input type="number" id="beratInput" placeholder="Berat (kg)" class="w-full bg-gray-50 p-4 rounded-xl border mb-4">
+             <button onclick="simpanSampah()" class="w-full bg-green-600 text-white font-bold py-4 rounded-xl">Kirim Pesanan</button>
+        </section>
+    </main>
+
+    <script>
+        if (localStorage.getItem('isLoggedIn') !== 'true') window.location.href = 'login.html';
+        
+        // Tampilkan Nama
+        document.getElementById('sapaanNama').innerText = localStorage.getItem('username');
+
+        let saldo = parseInt(localStorage.getItem('saldo')) || 0;
+        document.getElementById('saldoDisplay').innerText = `Rp${saldo.toLocaleString('id-ID')}`;
+
+        function simpanSampah() {
+            const berat = document.getElementById('beratInput').value;
+            if(!berat) return alert("Isi berat!");
+            const untung = berat * 3000;
+            saldo += untung;
+            localStorage.setItem('saldo', saldo);
+            
+            // Simpan ke riwayat
+            let riwayat = JSON.parse(localStorage.getItem('riwayat')) || [];
+            riwayat.unshift({ tgl: new Date().toLocaleDateString(), ket: `Setoran ${berat}kg`, jumlah: untung });
+            localStorage.setItem('riwayat', JSON.stringify(riwayat));
+            
+            location.reload();
+        }
+    </script>
+</body>
+</html>
